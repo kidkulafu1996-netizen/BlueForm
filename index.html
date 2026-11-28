@@ -1060,7 +1060,19 @@ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){
  navigator.serviceWorker.register('sw.js').then(reg=>{reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)toast('Update downloaded. Reopen the app to use it.')})})}).catch(()=>{});
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 }
-render();
+function showLinkedExercise() {
+ const id = new URLSearchParams(location.hash.slice(1)).get('exercise');
+ const exercise = EX.find(x => x.id === id);
+ if (!exercise) return false;
+ UI.tab = 'guide';
+ UI.gtab = 'ex';
+ UI.grp = 'All';
+ UI.q = exercise.n;
+ render();
+ return true;
+}
+window.addEventListener('hashchange', showLinkedExercise);
+if (!showLinkedExercise()) render();
 </script>
 </body>
 </html>
